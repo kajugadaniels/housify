@@ -1,3 +1,4 @@
+// src/components/shared/landlord/apartments/Filters.tsx
 "use client";
 
 import React from "react";
@@ -45,16 +46,20 @@ export default function Filters({
 
             <div className="flex items-center gap-2">
                 <Select
-                    value={beds === "" ? "" : String(beds)}
+                    value={beds === "" ? "any" : String(beds)}
                     onValueChange={(val) =>
-                        onChange({ minPrice, maxPrice, beds: val === "" ? "" : Number(val) as any })
+                        onChange({
+                            minPrice,
+                            maxPrice,
+                            beds: val === "any" ? "" : (Number(val) as any),
+                        })
                     }
                 >
                     <SelectTrigger className="w-36">
                         <SelectValue placeholder="Any beds" />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="">Any beds</SelectItem>
+                        <SelectItem value="any">Any beds</SelectItem>
                         <SelectItem value="0">Studio</SelectItem>
                         <SelectItem value="1">1 bed</SelectItem>
                         <SelectItem value="2">2 beds</SelectItem>
