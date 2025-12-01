@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { LANDLORD_NAV_LINKS, LANDLORD_PROFILE_DROPDOWN } from "@/constants/landlord";
+import { ADMIN_NAV_LINKS, ADMIN_PROFILE_DROPDOWN } from "@/constants/navLinks";
 import { cn } from "@/lib/utils";
 import {
     Sheet,
@@ -19,16 +19,16 @@ const AdminNavbar = () => {
     const pathname = usePathname();
     const router = useRouter();
     const [active, setActive] = useState<string>("");
-    const [landlord, setLandlord] = useState<{ name?: string; email?: string; avatar?: string }>({});
+    const [admin, setAdmin] = useState<{ name?: string; email?: string; avatar?: string }>({});
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [isSheetOpen, setIsSheetOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
         setActive(pathname);
-        const storedLandlord = localStorage.getItem("housify_landlord");
-        if (storedLandlord) {
-            setLandlord(JSON.parse(storedLandlord));
+        const storedAdmin = localStorage.getItem("housify_admin");
+        if (storedAdmin) {
+            setAdmin(JSON.parse(storedAdmin));
         }
     }, [pathname]);
 
@@ -43,7 +43,7 @@ const AdminNavbar = () => {
     }, []);
 
     const handleLogout = () => {
-        localStorage.removeItem("housify_landlord");
+        localStorage.removeItem("housify_admin");
         router.push("/sign-in");
     };
 
@@ -81,7 +81,7 @@ const AdminNavbar = () => {
           hover:scrollbar-thumb-neutral-400 scroll-smooth
         "
             >
-                {LANDLORD_NAV_LINKS.map((item) => {
+                {ADMIN_NAV_LINKS.map((item) => {
                     const Icon = item.icon;
                     const isActive = active === item.href;
 
@@ -148,7 +148,7 @@ const AdminNavbar = () => {
                         </div>
 
                         <div className="grid grid-cols-3 gap-4 pb-6">
-                            {LANDLORD_NAV_LINKS.map((item) => {
+                            {ADMIN_NAV_LINKS.map((item) => {
                                 const Icon = item.icon;
                                 return (
                                     <button
@@ -175,9 +175,9 @@ const AdminNavbar = () => {
                     onClick={() => setIsDropdownOpen((p) => !p)}
                     className="flex flex-col sm:flex-row items-center sm:gap-2 px-3 py-2 rounded-full transition-all hover:bg-primary/10 dark:hover:bg-primary/20 ml-3"
                 >
-                    {landlord?.avatar ? (
+                    {admin?.avatar ? (
                         <Image
-                            src={landlord.avatar}
+                            src={admin.avatar}
                             width={28}
                             height={28}
                             alt="Avatar"
@@ -187,7 +187,7 @@ const AdminNavbar = () => {
                         <UserCircle className="text-primary" size={22} />
                     )}
                     <span className="hidden sm:inline text-xs font-medium text-neutral-700 dark:text-neutral-200">
-                        {landlord?.name?.split(" ")[0] || "Profile"}
+                        {admin?.name?.split(" ")[0] || "Profile"}
                     </span>
                 </button>
 
@@ -200,7 +200,7 @@ const AdminNavbar = () => {
               animate-fade-in-up
             "
                     >
-                        {LANDLORD_PROFILE_DROPDOWN.map((item) => {
+                        {ADMIN_PROFILE_DROPDOWN.map((item) => {
                             const Icon = item.icon;
                             return (
                                 <button

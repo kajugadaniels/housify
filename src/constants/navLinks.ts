@@ -9,43 +9,43 @@ import {
     LogOut,
 } from "lucide-react";
 
-export const LANDLORD_NAV_LINKS = [
+export const ADMIN_NAV_LINKS = [
     {
         name: "Dashboard",
-        href: "/landlord/dashboard",
+        href: "/dashboard",
         icon: Home,
     },
     {
         name: "Apartments",
-        href: "/landlord/apartments",
+        href: "/apartments",
         icon: Building2,
     },
     {
         name: "Tenants",
-        href: "/landlord/tenants",
+        href: "/tenants",
         icon: Users,
     },
     {
         name: "Payments",
-        href: "/landlord/payments",
+        href: "/payments",
         icon: CreditCard,
     },
     {
         name: "Reports",
-        href: "/landlord/reports",
+        href: "/reports",
         icon: BarChart3,
     },
 ];
 
-export const LANDLORD_PROFILE_DROPDOWN = [
+export const ADMIN_PROFILE_DROPDOWN = [
     {
         name: "Edit Profile",
-        href: "/landlord/profile",
+        href: "/profile",
         icon: UserCircle,
     },
     {
         name: "Settings",
-        href: "/landlord/settings",
+        href: "/settings",
         icon: Settings,
     },
     {
