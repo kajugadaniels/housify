@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Manrope, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 
-const manropeSans = Manrope({
-    variable: "--font-manrope-sans",
+const geistSans = Geist({
+    variable: "--font-geist-sans",
     subsets: ["latin"],
 });
 
@@ -55,7 +55,7 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body
-                className={`${manropeSans.variable} ${geistMono.variable} antialiased`}
+                className={`${geistMono.variable} ${geistMono.variable} antialiased`}
             >
                 <Toaster position="top-right" richColors />
                 {children}
