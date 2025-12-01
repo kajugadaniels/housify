@@ -1,12 +1,12 @@
 import {
     Home,
     Building2,
-    Users,
-    CreditCard,
     BarChart3,
     UserCircle,
     Settings,
     LogOut,
+    UserIcon,
+    FileBadge,
 } from "lucide-react";
 
 export const ADMIN_NAV_LINKS = [
@@ -16,19 +16,19 @@ export const ADMIN_NAV_LINKS = [
         icon: Home,
     },
     {
-        name: "Apartments",
-        href: "/apartments",
+        name: "Projects",
+        href: "/projects",
         icon: Building2,
     },
     {
-        name: "Tenants",
-        href: "/tenants",
-        icon: Users,
+        name: "Clients",
+        href: "/clients",
+        icon: UserIcon,
     },
     {
-        name: "Payments",
-        href: "/payments",
-        icon: CreditCard,
+        name: "Complaints",
+        href: "/complaints",
+        icon: FileBadge,
     },
     {
         name: "Reports",
