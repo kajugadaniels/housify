@@ -11,7 +11,7 @@ export default function StatsSkeleton() {
                     key={i}
                     className="
                         rounded-xl backdrop-blur-xl bg-white/30 border border-white/20 
-                        p-4 shadow-[0_8px_25px_rgba(0,0,0,0.05)]
+                        p-10 shadow-[0_8px_25px_rgba(0,0,0,0.05)]
                         animate-fade-in
                     "
                 >
