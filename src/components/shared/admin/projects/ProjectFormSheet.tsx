@@ -137,28 +137,25 @@ export default function ProjectFormSheet({
                 </div>
 
                 {/* FOOTER */}
-                <SheetFooter
-                    className="
-                        p-4 border-t bg-white/70 backdrop-blur-xl
-                        flex gap-3
-                    "
-                >
-                    <Button
-                        variant="outline"
-                        className="w-1/2"
-                        onClick={() => setOpen(false)}
-                        disabled={loading}
-                    >
-                        Cancel
-                    </Button>
+                <SheetFooter className="p-4 border-t border-neutral-200 bg-white">
+                    <div className="flex gap-3">
+                        <Button
+                            variant="outline"
+                            className="w-1/2"
+                            onClick={() => setOpen(false)}
+                            disabled={loading}
+                        >
+                            Cancel
+                        </Button>
 
-                    <Button
-                        className="w-1/2"
-                        onClick={handleSubmit}
-                        disabled={loading}
-                    >
-                        {loading ? "Saving..." : "Save Project"}
-                    </Button>
+                        <Button
+                            className="w-1/2"
+                            onClick={handleSubmit}
+                            disabled={loading}
+                        >
+                            {loading ? "Saving..." : "Save Project"}
+                        </Button>
+                    </div>
                 </SheetFooter>
             </SheetContent>
         </Sheet>
