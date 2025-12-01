@@ -3,14 +3,21 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Plus, SlidersHorizontal } from "lucide-react";
-import ProjectFilter from "./ProjectFilterSheet";
+import ProjectFilterSheet from "./ProjectFilterSheet";
 
 export default function ProjectActions() {
-    const [openFilter, setOpenFilter] = useState(false);
+    const [open, setOpen] = useState(false);
 
-    const applyFilters = (filters: { search: string; status: string }) => {
-        console.log("🔥 Filters Applied:", filters);
-        // Later update Zustand store or trigger API fetch
+    // Filters state
+    const [search, setSearch] = useState("");
+    const [status, setStatus] = useState("");
+
+    const applyFilters = () => {
+        const filters = { search, status };
+        console.log("Applied Filters:", filters);
+
+        // Later: update global store or API request
+        setOpen(false);
     };
 
     return (
@@ -23,7 +30,7 @@ export default function ProjectActions() {
                 <Button
                     variant="outline"
                     className="gap-2"
-                    onClick={() => setOpenFilter(true)}
+                    onClick={() => setOpen(true)}
                 >
                     <SlidersHorizontal size={16} />
                     Filter
@@ -39,11 +46,15 @@ export default function ProjectActions() {
                 </Button>
             </div>
 
-            {/* FILTER COMPONENT */}
-            <ProjectFilter
-                open={openFilter}
-                onOpenChange={setOpenFilter}
-                onApply={applyFilters}
+            {/* FILTER SIDEBAR COMPONENT */}
+            <ProjectFilterSheet
+                open={open}
+                setOpen={setOpen}
+                search={search}
+                setSearch={setSearch}
+                status={status}
+                setStatus={setStatus}
+                applyFilters={applyFilters}
             />
         </div>
     );
