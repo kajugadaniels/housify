@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Plus, SlidersHorizontal } from "lucide-react";
-import ProjectFilter from "./ProjectFilter";
+import ProjectFilter from "./ProjectFilterSheet";
 
 export default function ProjectActions() {
     const [openFilter, setOpenFilter] = useState(false);
