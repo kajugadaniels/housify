@@ -116,17 +116,10 @@ export default function ProjectFilterSheet({
                 </div>
 
                 {/* FIXED FOOTER BUTTONS */}
-                <SheetFooter
-                    className="
-                        p-4
-                        border-t border-white/20
-                        bg-white/40 backdrop-blur-xl
-                        mt-auto
-                    "
-                >
+                <SheetFooter className="border-t border-white/20 p-4 bg-white/50 backdrop-blur-xl">
                     <div className="flex w-full gap-3">
                         <Button
-                            className="w-full"
+                            className="w-1/2"
                             variant="outline"
                             onClick={() => setOpen(false)}
                         >
@@ -134,7 +127,7 @@ export default function ProjectFilterSheet({
                         </Button>
 
                         <Button
-                            className="w-full"
+                            className="w-1/2"
                             onClick={applyFilters}
                         >
                             Apply Filters
