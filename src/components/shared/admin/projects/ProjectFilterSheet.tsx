@@ -26,10 +26,11 @@ interface ProjectFilterSheetProps {
 }
 
 export default function ProjectFilterSheet({ open, setOpen }: ProjectFilterSheetProps) {
-    const { search, status, setSearch, setStatus } = useProjectFilterStore();
+    const { search, status, sort, setSearch, setStatus, setSort } =
+        useProjectFilterStore();
 
     const applyFilters = () => {
-        console.log("Filters applied:", { search, status });
+        console.log("Filters Applied:", { search, status, sort });
         setOpen(false);
     };
 
@@ -50,31 +51,31 @@ export default function ProjectFilterSheet({ open, setOpen }: ProjectFilterSheet
                 <div className="p-6 border-b border-white/20">
                     <SheetHeader>
                         <SheetTitle className="text-lg font-semibold">Filter Projects</SheetTitle>
-                        <SheetDescription className="text-sm text-neutral-500">
-                            Refine project results with custom filters.
+                        <SheetDescription>
+                            Refine the project list using filters and sorting.
                         </SheetDescription>
                     </SheetHeader>
                 </div>
 
-                {/* Content */}
+                {/* Body */}
                 <div className="flex-1 overflow-y-auto p-6 space-y-6">
 
                     {/* Search */}
                     <div className="space-y-2 w-full">
-                        <label className="text-sm font-medium text-neutral-700">Search</label>
+                        <label className="text-sm font-medium">Search</label>
                         <Input
-                            placeholder="Search by project name..."
+                            placeholder="Search projects..."
                             className="w-full bg-white/40 backdrop-blur-md border-white/30"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                         />
                     </div>
 
-                    {/* Status Filter */}
+                    {/* Status */}
                     <div className="space-y-2 w-full">
-                        <label className="text-sm font-medium text-neutral-700">Status</label>
+                        <label className="text-sm font-medium">Status</label>
                         <Select value={status} onValueChange={setStatus}>
-                            <SelectTrigger className="w-full bg-white/40 backdrop-blur-md border-white/30">
+                            <SelectTrigger className="bg-white/40 backdrop-blur-md border-white/30">
                                 <SelectValue placeholder="Choose status" />
                             </SelectTrigger>
                             <SelectContent>
@@ -85,19 +86,33 @@ export default function ProjectFilterSheet({ open, setOpen }: ProjectFilterSheet
                             </SelectContent>
                         </Select>
                     </div>
+
+                    {/* Sorting */}
+                    <div className="space-y-2 w-full">
+                        <label className="text-sm font-medium">Sort By</label>
+                        <Select value={sort} onValueChange={setSort}>
+                            <SelectTrigger className="bg-white/40 backdrop-blur-md border-white/30">
+                                <SelectValue placeholder="Sort projects" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="none">None</SelectItem>
+                                <SelectItem value="newest">Newest</SelectItem>
+                                <SelectItem value="oldest">Oldest</SelectItem>
+                                <SelectItem value="az">A → Z</SelectItem>
+                                <SelectItem value="za">Z → A</SelectItem>
+                                <SelectItem value="status-asc">Status: Pending → Completed</SelectItem>
+                                <SelectItem value="status-desc">Status: Completed → Pending</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
                 </div>
 
                 {/* Footer */}
-                <SheetFooter className="p-4 border-t border-white/20 bg-white/40 backdrop-blur-xl mt-auto">
+                <SheetFooter className="p-4 border-t border-white/20 bg-white/40 backdrop-blur-xl">
                     <div className="flex w-full gap-3">
-                        <Button
-                            variant="outline"
-                            className="w-1/2"
-                            onClick={() => setOpen(false)}
-                        >
+                        <Button variant="outline" className="w-1/2" onClick={() => setOpen(false)}>
                             Cancel
                         </Button>
-
                         <Button className="w-1/2" onClick={applyFilters}>
                             Apply Filters
                         </Button>
