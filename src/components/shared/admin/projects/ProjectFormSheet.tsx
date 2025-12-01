@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
     Sheet,
     SheetContent,
@@ -22,7 +22,6 @@ import {
 } from "@/components/ui/select";
 
 import Dropzone from "./Dropzone";
-import DescriptionEditor from "./DescriptionEditor";
 
 interface ProjectFormSheetProps {
     open: boolean;
@@ -49,22 +48,68 @@ export default function ProjectFormSheet({
     const [images, setImages] = useState<string[]>(defaultValues?.images ?? []);
     const [loading, setLoading] = useState(false);
 
-    const handleSubmit = () => {
-        if (loading) return; // Prevent double click
+    // Sync form state when sheet opens in edit mode or when defaultValues change.
+    useEffect(() => {
+        if (open && mode === "edit" && defaultValues) {
+            setTitle(defaultValues.title ?? "");
+            setStatus(defaultValues.status ?? "");
+            setDescription(defaultValues.description ?? "");
+            setImages(defaultValues.images ? [...defaultValues.images] : []);
+        }
 
+        // When opening in create mode, reset fields
+        if (open && mode === "create") {
+            setTitle("");
+            setStatus("");
+            setDescription("");
+            setImages([]);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [open, mode, defaultValues]);
+
+    // Clean up object URLs created by Dropzone (if any)
+    useEffect(() => {
+        return () => {
+            images.forEach((img) => {
+                try {
+                    // Only revoke object URLs we created via URL.createObjectURL
+                    if (img.startsWith("blob:")) {
+                        URL.revokeObjectURL(img);
+                    }
+                } catch (e) {
+                    /* ignore */
+                }
+            });
+        };
+    }, [images]);
+
+    const handleSubmit = async () => {
+        if (loading) return;
         setLoading(true);
 
-        setTimeout(() => {
-            console.log("Submitted project:", {
+        // Simulate save; replace with actual API call
+        try {
+            const payload = {
+                id: defaultValues?.id,
                 title,
                 status,
                 description,
                 images,
-            });
+            };
 
+            console.log(mode === "create" ? "Creating project" : "Updating project", payload);
+
+            // Example: await api.saveProject(payload)
+
+            // close after save
+            setTimeout(() => {
+                setLoading(false);
+                setOpen(false);
+            }, 900);
+        } catch (err) {
+            console.error(err);
             setLoading(false);
-            setOpen(false);
-        }, 1200);
+        }
     };
 
     return (
@@ -72,11 +117,11 @@ export default function ProjectFormSheet({
             <SheetContent
                 side="right"
                 className="
-                    w-[520px] sm:w-[500px]
-                    bg-white backdrop-blur-xl
-                    border-l border-neutral-200 shadow-xl
-                    flex flex-col p-0
-                "
+          w-[520px] sm:w-[500px]
+          bg-white backdrop-blur-xl
+          border-l border-neutral-200 shadow-xl
+          flex flex-col p-0
+        "
             >
                 {/* HEADER */}
                 <div className="p-6 border-b border-neutral-200">
@@ -92,7 +137,6 @@ export default function ProjectFormSheet({
 
                 {/* FORM BODY */}
                 <div className="flex-1 overflow-y-auto p-6 space-y-7">
-
                     {/* DRAG & DROP UPLOAD */}
                     <div className="space-y-2">
                         <label className="text-sm font-medium">Project Images</label>
@@ -128,30 +172,24 @@ export default function ProjectFormSheet({
                     {/* DESCRIPTION FIELD */}
                     <div className="space-y-2 w-full">
                         <label className="text-sm font-medium">Description</label>
-                        <DescriptionEditor value={description} onChange={setDescription} />
+                        <Textarea
+                            placeholder="Describe the project..."
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                            className="resize-none h-32 w-full"
+                        />
                     </div>
                 </div>
 
                 {/* FOOTER */}
-                <SheetFooter className="p-4 border-t border-neutral-200 bg-white">
-                    <div className="flex gap-3">
-                        <Button
-                            variant="outline"
-                            className="w-1/2"
-                            onClick={() => setOpen(false)}
-                            disabled={loading}
-                        >
-                            Cancel
-                        </Button>
+                <SheetFooter className="p-4 border-t bg-white/70 backdrop-blur-xl flex gap-3">
+                    <Button variant="outline" className="w-1/2" onClick={() => setOpen(false)} disabled={loading}>
+                        Cancel
+                    </Button>
 
-                        <Button
-                            className="w-1/2"
-                            onClick={handleSubmit}
-                            disabled={loading}
-                        >
-                            {loading ? "Saving..." : "Save Project"}
-                        </Button>
-                    </div>
+                    <Button className="w-1/2" onClick={handleSubmit} disabled={loading}>
+                        {loading ? "Saving..." : "Save Project"}
+                    </Button>
                 </SheetFooter>
             </SheetContent>
         </Sheet>
