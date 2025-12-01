@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Plus, SlidersHorizontal } from "lucide-react";
 import ProjectFilterSheet from "./ProjectFilterSheet";
+import ProjectFormSheet from "./ProjectFormSheet";
 
 export default function ProjectActions() {
     const [open, setOpen] = useState(false);
@@ -25,15 +26,17 @@ export default function ProjectActions() {
                     </Button>
 
                     {/* Add New Project */}
-                    <Button className="gap-2">
+                    <Button className="gap-2" onClick={() => setOpen(true)}>
                         <Plus size={16} />
                         Add New Project
                     </Button>
                 </div>
             </div>
 
-            {/* Filter Sheet */}
+            {/* Sheet */}
             <ProjectFilterSheet open={open} setOpen={setOpen} />
+
+            <ProjectFormSheet open={open} setOpen={setOpen} mode="create" />
         </>
     );
 }
