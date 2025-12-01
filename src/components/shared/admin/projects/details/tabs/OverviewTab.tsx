@@ -4,9 +4,9 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import DescriptionEditor from "../../projects/DescriptionEditor";
 
 import { cn } from "@/lib/utils";
+import DescriptionEditor from "../../DescriptionEditor";
 
 const statusColors = {
     completed: "bg-green-600 text-white",
@@ -18,7 +18,7 @@ export default function OverviewTab({ project }: any) {
     const [editMode, setEditMode] = useState(false);
     const [title, setTitle] = useState(project.title);
     const [description, setDescription] = useState(project.description);
-    const [status, setStatus] = useState(project.status.toLowerCase());
+    const [status, setStatus] = useState<"completed" | "in progress" | "pending">(project.status.toLowerCase());
     const [saving, setSaving] = useState(false);
 
     const saveChanges = () => {
