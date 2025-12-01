@@ -1,7 +1,7 @@
 import React from "react";
+import ProjectStats from "@/components/shared/admin/projects/ProjectStats";
 import ProjectActions from "@/components/shared/admin/projects/ProjectActions";
 import ProjectGrid from "@/components/shared/admin/projects/ProjectGrid";
-import { ProjectStatsWithSuspense } from "@/components/shared/admin/projects/ProjectStats";
 
 export default function AdminProjects() {
     return (
@@ -13,9 +13,7 @@ export default function AdminProjects() {
                 </p>
             </div>
 
-            {/* Suspense-enabled stats */}
-            <ProjectStatsWithSuspense />
-
+            <ProjectStats />
             <ProjectActions />
             <ProjectGrid />
         </div>
