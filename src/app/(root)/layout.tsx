@@ -1,8 +1,8 @@
-import LandlordNavbar from "@/components/shared/landloard/Navbar";
+import AdminNavbar from "@/components/shared/admin/Navbar";
 import React from "react";
 import type { ReactNode } from "react";
 
-export default function LandlordLayout({
+export default function AdminLayout({
     children,
 }: Readonly<{ children: ReactNode }>) {
     return (
@@ -31,7 +31,7 @@ export default function LandlordLayout({
             </main>
 
             {/* Fixed bottom navbar (does not move) */}
-            <LandlordNavbar />
+            <AdminNavbar />
         </div>
     );
 }
