@@ -80,8 +80,8 @@ export default function ProjectFormSheet({
             <SheetContent
                 side="right"
                 className="
-                    w-[380px] sm:w-[420px]
-                    bg-white/70 backdrop-blur-xl
+                    w-[580px] sm:w-[520px]
+                    bg-white backdrop-blur-xl
                     border-l border-white/20 shadow-xl
                     flex flex-col p-0
                 "
