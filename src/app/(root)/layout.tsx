@@ -19,7 +19,8 @@ export default function AdminLayout({
                 className="
           flex-1 w-full
           px-14 sm:px-14 md:px-14 lg:px-14 xl:px-14
-          py-10 sm:py-10 md:py-10
+          pt-10 sm:pt-10 md:pt-10
+          pb-34 sm:pb-34 md:pb-34
           overflow-y-auto
           scroll-smooth
           scrollbar-thin scrollbar-thumb-neutral-300 scrollbar-thumb-rounded-full

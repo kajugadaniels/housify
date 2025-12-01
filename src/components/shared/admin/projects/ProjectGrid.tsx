@@ -12,7 +12,7 @@ export default function ProjectGrid() {
     const { search, status, sort } = useProjectFilterStore();
     const [loading] = useState(false);
     const [page, setPage] = useState(1);
-    const limit = 16;
+    const limit = 15;
 
     if (loading) return <ProjectGridSkeleton />;
 
@@ -66,7 +66,7 @@ export default function ProjectGrid() {
                     No projects match your filters.
                 </p>
             ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
                     {paginated.map((p, index) => (
                         <div
                             key={p.id}
@@ -86,7 +86,7 @@ export default function ProjectGrid() {
                     <Pagination>
                         <PaginationContent>
                             {Array.from({ length: totalPages }).map((_, i) => (
-                                <PaginationItem key={i}>
+                                <PaginationItem key={i} className="cursor-pointer">
                                     <PaginationLink
                                         isActive={page === i + 1}
                                         onClick={() => setPage(i + 1)}
