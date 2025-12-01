@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/select";
 
 import Dropzone from "./Dropzone";
+import DescriptionEditor from "./DescriptionEditor";
 
 interface ProjectFormSheetProps {
     open: boolean;
@@ -127,12 +128,7 @@ export default function ProjectFormSheet({
                     {/* DESCRIPTION FIELD */}
                     <div className="space-y-2 w-full">
                         <label className="text-sm font-medium">Description</label>
-                        <Textarea
-                            placeholder="Describe the project..."
-                            value={description}
-                            onChange={(e) => setDescription(e.target.value)}
-                            className="resize-none h-32 w-full"
-                        />
+                        <DescriptionEditor value={description} onChange={setDescription} />
                     </div>
                 </div>
 
