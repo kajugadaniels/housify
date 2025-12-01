@@ -92,10 +92,6 @@ export default function ProjectCard({
                 <Badge className={`${badgeStyles[status]} text-white mb-2`}>
                     {status}
                 </Badge>
-
-                <p className="text-xs text-neutral-600 leading-relaxed mt-1">
-                    {description}
-                </p>
             </CardContent>
         </Card>
     );
