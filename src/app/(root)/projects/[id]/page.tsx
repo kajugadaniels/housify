@@ -1,19 +1,17 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { PROJECT_LIST } from "@/constants/projects";
 
-import ProjectDetailsHeader from "@/components/shared/projects/details/ProjectDetailsHeader";
-import ProjectDetailsDescription from "@/components/shared/projects/details/ProjectDetailsDescription";
-import ProjectDetailsGallery from "@/components/shared/projects/details/ProjectDetailsGallery";
-import ProjectDetailsMeta from "@/components/shared/projects/details/ProjectDetailsMeta";
-
-import ProjectDetailsHeaderSkeleton from "@/components/shared/projects/details/ProjectDetailsHeaderSkeleton";
-import ProjectDetailsDescriptionSkeleton from "@/components/shared/projects/details/ProjectDetailsDescriptionSkeleton";
-import ProjectDetailsGallerySkeleton from "@/components/shared/projects/details/ProjectDetailsGallerySkeleton";
-import ProjectDetailsMetaSkeleton from "@/components/shared/projects/details/ProjectDetailsMetaSkeleton";
-
-import { useEffect, useState } from "react";
+import ProjectDetailsHeaderSkeleton from "@/components/shared/admin/projects/details/skeleton/ProjectDetailsHeaderSkeleton";
+import ProjectDetailsHeader from "@/components/shared/admin/projects/details/ProjectDetailsHeader";
+import ProjectDetailsGallerySkeleton from "@/components/shared/admin/projects/details/skeleton/ProjectDetailsGallerySkeleton";
+import ProjectDetailsGallery from "@/components/shared/admin/projects/details/ProjectDetailsGallery";
+import ProjectDetailsDescriptionSkeleton from "@/components/shared/admin/projects/details/skeleton/ProjectDetailsDescriptionSkeleton";
+import ProjectDetailsDescription from "@/components/shared/admin/projects/details/ProjectDetailsDescription";
+import ProjectDetailsMetaSkeleton from "@/components/shared/admin/projects/details/skeleton/ProjectDetailsMetaSkeleton";
+import ProjectDetailsMeta from "@/components/shared/admin/projects/details/ProjectDetailsMeta";
 
 export default function ProjectDetails() {
     const { id } = useParams();
