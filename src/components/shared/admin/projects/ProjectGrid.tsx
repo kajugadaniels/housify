@@ -10,21 +10,28 @@ const projects = [
         id: 1,
         title: "Luxury Apartments – Downtown",
         status: "In Progress",
-        thumbnail: "/placeholder.jpg",
+        thumbnail: "/bg-auth.jpg",
         description: "High-end apartment project located in the city center.",
     },
     {
         id: 2,
         title: "Riverside Villas",
         status: "Completed",
-        thumbnail: "/placeholder.jpg",
+        thumbnail: "/bg-auth.jpg",
         description: "Exclusive modern villas on the riverside.",
     },
     {
         id: 3,
         title: "Office Tower Renovation",
         status: "Pending",
-        thumbnail: "/placeholder.jpg",
+        thumbnail: "/bg-auth.jpg",
+        description: "Full renovation of a 12-floor business tower.",
+    },
+    {
+        id: 4,
+        title: "Office Tower Renovation",
+        status: "Pending",
+        thumbnail: "/bg-auth.jpg",
         description: "Full renovation of a 12-floor business tower.",
     },
 ];
@@ -34,7 +41,7 @@ export default function ProjectGrid() {
         <div>
             <h2 className="text-lg font-semibold mb-4">All Projects</h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {projects.map((p) => (
                     <Card
                         key={p.id}
