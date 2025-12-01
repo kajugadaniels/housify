@@ -1,11 +1,11 @@
 "use client";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
 import OverviewTab from "./tabs/OverviewTab";
 import ActivityTab from "./tabs/ActivityTab";
 import FilesTab from "./tabs/FilesTab";
 import NotesTab from "./tabs/NotesTab";
+
 
 export default function ProjectDetailsTabs({ project }: any) {
     return (
