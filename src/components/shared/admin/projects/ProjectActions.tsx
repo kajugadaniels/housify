@@ -1,14 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { Button } from "@/components/ui/button";
 import { Plus, SlidersHorizontal } from "lucide-react";
+import { useProjectSheetStore } from "@/store/projectSheetStore";
 import ProjectFilterSheet from "./ProjectFilterSheet";
-import ProjectFormSheet from "./ProjectFormSheet";
 
 export default function ProjectActions() {
-    const [openFilter, setOpenFilter] = useState(false);
-    const [openCreate, setOpenCreate] = useState(false);
+    const [filterOpen, setFilterOpen] = React.useState(false);
+    const { openCreate } = useProjectSheetStore();
 
     return (
         <>
@@ -16,24 +16,22 @@ export default function ProjectActions() {
                 <h2 className="text-lg font-semibold">Manage Projects</h2>
 
                 <div className="flex items-center gap-2">
-
                     {/* Filter Button */}
-                    <Button variant="outline" className="gap-2" onClick={() => setOpenFilter(true)}>
+                    <Button variant="outline" className="gap-2" onClick={() => setFilterOpen(true)}>
                         <SlidersHorizontal size={16} />
                         Filter
                     </Button>
 
-                    {/* Add New Project */}
-                    <Button className="gap-2" onClick={() => setOpenCreate(true)}>
+                    {/* Add New Project (now uses store) */}
+                    <Button className="gap-2" onClick={() => openCreate()}>
                         <Plus size={16} />
                         Add New Project
                     </Button>
                 </div>
             </div>
 
-            {/* Sheets */}
-            <ProjectFilterSheet open={openFilter} setOpen={setOpenFilter} />
-            <ProjectFormSheet open={openCreate} setOpen={setOpenCreate} mode="create" />
+            {/* Filter Sheet */}
+            <ProjectFilterSheet open={filterOpen} setOpen={setFilterOpen} />
         </>
     );
 }
