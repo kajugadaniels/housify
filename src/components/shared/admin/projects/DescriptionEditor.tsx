@@ -31,8 +31,6 @@ export default function DescriptionEditor({ value, onChange }: DescriptionEditor
 
     return (
         <div className="space-y-2 w-full">
-            <label className="text-sm font-medium text-neutral-600">Description</label>
-
             {/* Toolbar */}
             <div className="flex items-center gap-2 p-2 rounded-lg border border-neutral-300 bg-neutral-100">
                 <button
