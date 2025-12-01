@@ -1,11 +1,16 @@
 "use client";
 
 import React from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Badge } from "@/components/ui/badge";
-import { MoreVertical, Eye, Pencil, Trash } from "lucide-react";
 import Image from "next/image";
+import { Card, CardHeader, CardContent, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import {
+    DropdownMenu,
+    DropdownMenuTrigger,
+    DropdownMenuContent,
+    DropdownMenuItem,
+} from "@/components/ui/dropdown-menu";
+import { MoreVertical, Eye, Pencil, Trash } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ProjectCardProps {
@@ -21,45 +26,67 @@ export default function ProjectCard({
     thumbnail,
     description,
 }: ProjectCardProps) {
-
-    // Dynamic status styles
-    const statusStyle = {
-        completed: "bg-green-50 border-green-200 shadow-[0_4px_20px_rgba(0,200,0,0.15)]",
-        "in progress": "bg-blue-50 border-blue-200 shadow-[0_4px_20px_rgba(0,120,255,0.15)]",
-        pending: "bg-amber-50 border-amber-200 shadow-[0_4px_20px_rgba(255,180,0,0.15)]",
-    }[status.toLowerCase()] || "bg-white";
+    // Status pill styles
+    const statusColor =
+        {
+            completed: "bg-green-600 text-white",
+            "in progress": "bg-blue-600 text-white",
+            pending: "bg-amber-500 text-white",
+        }[status.toLowerCase()] || "bg-neutral-700 text-white";
 
     return (
         <Card
-            className={cn(
-                "overflow-hidden rounded-xl border backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl",
-                statusStyle
-            )}
+            className="
+                group rounded-2xl overflow-hidden
+                bg-white border border-neutral-200
+                shadow-sm hover:shadow-xl transition-all duration-300
+                hover:-translate-y-1
+            "
         >
-            {/* IMAGE HEADER */}
-            <div className="relative w-full h-40 overflow-hidden">
+            {/* === IMAGE HEADER === */}
+            <div className="relative w-full h-40 rounded-t-2xl overflow-hidden">
                 <Image
                     src={thumbnail}
-                    fill
                     alt={title}
-                    className="object-cover"
+                    fill
+                    className="
+                        object-cover
+                        transition-transform duration-500
+                        group-hover:scale-[1.05]
+                    "
                 />
 
-                {/* ACTION BUTTON INSIDE IMAGE */}
+                {/* STATUS LABEL (top-left or top-right) */}
+                <div
+                    className={cn(
+                        "absolute top-3 left-3 px-3 py-1 text-xs font-medium rounded-full shadow-md",
+                        statusColor
+                    )}
+                >
+                    {status}
+                </div>
+
+                {/* ACTION MENU BUTTON */}
                 <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                         <button
                             className="
-                                absolute top-3 right-3 p-2 rounded-full 
-                                bg-linear-to-br from-primary to-primary/60
-                                shadow-lg text-white hover:scale-105 transition
+                                absolute top-3 right-3 p-2 rounded-full
+                                bg-black/50 backdrop-blur-md text-white
+                                hover:bg-black/70 transition
+                                shadow-lg
                             "
                         >
                             <MoreVertical size={16} />
                         </button>
                     </DropdownMenuTrigger>
 
-                    <DropdownMenuContent className="w-40 bg-white/90 backdrop-blur-xl border border-white/20 shadow-xl">
+                    <DropdownMenuContent
+                        className="
+                            w-40 bg-white/90 backdrop-blur-xl shadow-xl
+                            border border-neutral-200 rounded-lg
+                        "
+                    >
                         <DropdownMenuItem className="flex items-center gap-2">
                             <Eye size={16} /> View
                         </DropdownMenuItem>
@@ -73,15 +100,17 @@ export default function ProjectCard({
                 </DropdownMenu>
             </div>
 
-            <CardHeader className="pb-2">
-                <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-semibold">{title}</CardTitle>
-                    <Badge>{status}</Badge>
-                </div>
+            {/* === CONTENT === */}
+            <CardHeader className="pt-4 pb-1">
+                <CardTitle className="text-base font-semibold">
+                    {title}
+                </CardTitle>
             </CardHeader>
 
             <CardContent>
-                <p className="text-xs text-neutral-600">{description}</p>
+                <p className="text-sm text-neutral-600 leading-relaxed">
+                    {description}
+                </p>
             </CardContent>
         </Card>
     );
