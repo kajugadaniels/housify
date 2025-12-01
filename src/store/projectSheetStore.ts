@@ -1,12 +1,14 @@
 import { create } from "zustand";
 
+export type ProjectSheetMode = "create" | "edit";
+
 interface ProjectSheetState {
     open: boolean;
-    mode: "create" | "edit";
-    project: any | null;
+    mode: ProjectSheetMode;
+    project: Record<string, any> | null;
 
     openCreate: () => void;
-    openEdit: (project: any) => void;
+    openEdit: (project: Record<string, any>) => void;
     close: () => void;
 }
 
