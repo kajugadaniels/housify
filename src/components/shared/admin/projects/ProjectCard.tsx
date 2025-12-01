@@ -38,13 +38,13 @@ export default function ProjectCard({
         <Card
             className="
                 group rounded-2xl overflow-hidden
-                bg-white border border-neutral-200
+                bg-white border-none
                 shadow-sm hover:shadow-xl transition-all duration-300
-                hover:-translate-y-1
+                hover:-translate-y-1 cursor-pointer
             "
         >
             {/* === IMAGE HEADER === */}
-            <div className="relative w-full h-40 rounded-t-2xl overflow-hidden">
+            <div className="relative w-full h-56 rounded-t-2xl overflow-hidden">
                 <Image
                     src={thumbnail}
                     alt={title}
@@ -77,7 +77,7 @@ export default function ProjectCard({
                                 shadow-lg
                             "
                         >
-                            <MoreVertical size={16} />
+                            <MoreVertical size={12} />
                         </button>
                     </DropdownMenuTrigger>
 
@@ -87,31 +87,25 @@ export default function ProjectCard({
                             border border-neutral-200 rounded-lg
                         "
                     >
-                        <DropdownMenuItem className="flex items-center gap-2">
-                            <Eye size={16} /> View
+                        <DropdownMenuItem className="flex items-center gap-2 text-xs cursor-pointer">
+                            <Eye size={12} /> View
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="flex items-center gap-2">
-                            <Pencil size={16} /> Edit
+                        <DropdownMenuItem className="flex items-center gap-2 text-xs cursor-pointer">
+                            <Pencil size={12} /> Edit
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="flex items-center text-red-600 gap-2">
-                            <Trash size={16} /> Delete
+                        <DropdownMenuItem className="flex items-center text-red-600 gap-2 text-xs cursor-pointer">
+                            <Trash size={12} /> Delete
                         </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
             </div>
 
             {/* === CONTENT === */}
-            <CardHeader className="pt-4 pb-1">
-                <CardTitle className="text-base font-semibold">
+            <CardHeader className="bg-white pt-4 pb-1">
+                <CardTitle className="text-base font-semibold cursor-pointer">
                     {title}
                 </CardTitle>
             </CardHeader>
-
-            <CardContent>
-                <p className="text-sm text-neutral-600 leading-relaxed">
-                    {description}
-                </p>
-            </CardContent>
         </Card>
     );
 }
