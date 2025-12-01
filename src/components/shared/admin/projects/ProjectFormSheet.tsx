@@ -21,8 +21,7 @@ import {
     SelectItem,
 } from "@/components/ui/select";
 
-import Image from "next/image";
-import { cn } from "@/lib/utils";
+import Dropzone from "./Dropzone";
 
 interface ProjectFormSheetProps {
     open: boolean;
@@ -33,7 +32,7 @@ interface ProjectFormSheetProps {
         title?: string;
         status?: string;
         description?: string;
-        thumbnail?: string;
+        images?: string[];
     };
 }
 
@@ -46,20 +45,12 @@ export default function ProjectFormSheet({
     const [title, setTitle] = useState(defaultValues?.title ?? "");
     const [status, setStatus] = useState(defaultValues?.status ?? "");
     const [description, setDescription] = useState(defaultValues?.description ?? "");
-    const [thumbnail, setThumbnail] = useState(defaultValues?.thumbnail ?? "");
-    const [preview, setPreview] = useState(defaultValues?.thumbnail ?? "");
+    const [images, setImages] = useState<string[]>(defaultValues?.images ?? []);
     const [loading, setLoading] = useState(false);
 
-    const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-
-        const url = URL.createObjectURL(file);
-        setPreview(url);
-        setThumbnail(url);
-    };
-
     const handleSubmit = () => {
+        if (loading) return; // Prevent double click
+
         setLoading(true);
 
         setTimeout(() => {
@@ -67,12 +58,12 @@ export default function ProjectFormSheet({
                 title,
                 status,
                 description,
-                thumbnail,
+                images,
             });
 
             setLoading(false);
             setOpen(false);
-        }, 1000);
+        }, 1200);
     };
 
     return (
@@ -80,14 +71,14 @@ export default function ProjectFormSheet({
             <SheetContent
                 side="right"
                 className="
-                    w-[580px] sm:w-[520px]
+                    w-[520px] sm:w-[500px]
                     bg-white backdrop-blur-xl
-                    border-l border-white/20 shadow-xl
+                    border-l border-neutral-200 shadow-xl
                     flex flex-col p-0
                 "
             >
                 {/* HEADER */}
-                <div className="p-6 border-b border-white/30">
+                <div className="p-6 border-b border-neutral-200">
                     <SheetHeader>
                         <SheetTitle className="text-xl font-semibold">
                             {mode === "create" ? "Add New Project" : "Edit Project"}
@@ -99,42 +90,16 @@ export default function ProjectFormSheet({
                 </div>
 
                 {/* FORM BODY */}
-                <div className="flex-1 overflow-y-auto p-6 space-y-6">
+                <div className="flex-1 overflow-y-auto p-6 space-y-7">
 
-                    {/* IMAGE UPLOAD */}
+                    {/* DRAG & DROP UPLOAD */}
                     <div className="space-y-2">
-                        <label className="text-sm font-medium">Project Thumbnail</label>
-
-                        {preview ? (
-                            <div className="relative w-full h-40 rounded-xl overflow-hidden border border-neutral-300">
-                                <Image
-                                    src={preview}
-                                    alt="Preview"
-                                    fill
-                                    className="object-cover"
-                                />
-                            </div>
-                        ) : (
-                            <div
-                                className="
-                                    w-full h-40 rounded-xl bg-neutral-200/50 border border-neutral-300
-                                    flex items-center justify-center text-neutral-500
-                                "
-                            >
-                                No image selected
-                            </div>
-                        )}
-
-                        <Input
-                            type="file"
-                            accept="image/*"
-                            onChange={handleImageUpload}
-                            className="cursor-pointer"
-                        />
+                        <label className="text-sm font-medium">Project Images</label>
+                        <Dropzone images={images} setImages={setImages} />
                     </div>
 
-                    {/* TITLE */}
-                    <div className="space-y-2">
+                    {/* TITLE FIELD */}
+                    <div className="space-y-2 w-full">
                         <label className="text-sm font-medium">Project Title</label>
                         <Input
                             placeholder="Enter project title"
@@ -144,8 +109,8 @@ export default function ProjectFormSheet({
                         />
                     </div>
 
-                    {/* STATUS */}
-                    <div className="space-y-2">
+                    {/* STATUS FIELD */}
+                    <div className="space-y-2 w-full">
                         <label className="text-sm font-medium">Status</label>
                         <Select value={status} onValueChange={setStatus}>
                             <SelectTrigger className="w-full">
@@ -159,14 +124,14 @@ export default function ProjectFormSheet({
                         </Select>
                     </div>
 
-                    {/* DESCRIPTION */}
-                    <div className="space-y-2">
+                    {/* DESCRIPTION FIELD */}
+                    <div className="space-y-2 w-full">
                         <label className="text-sm font-medium">Description</label>
                         <Textarea
-                            placeholder="Describe the project in a few sentences..."
+                            placeholder="Describe the project..."
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
-                            className="resize-none h-28"
+                            className="resize-none h-32 w-full"
                         />
                     </div>
                 </div>
@@ -174,22 +139,23 @@ export default function ProjectFormSheet({
                 {/* FOOTER */}
                 <SheetFooter
                     className="
-                        p-4 border-t bg-white/50 backdrop-blur-xl
+                        p-4 border-t bg-white/70 backdrop-blur-xl
                         flex gap-3
                     "
                 >
                     <Button
                         variant="outline"
-                        className="w-full"
+                        className="w-1/2"
                         onClick={() => setOpen(false)}
+                        disabled={loading}
                     >
                         Cancel
                     </Button>
 
                     <Button
-                        className="w-full"
-                        disabled={loading}
+                        className="w-1/2"
                         onClick={handleSubmit}
+                        disabled={loading}
                     >
                         {loading ? "Saving..." : "Save Project"}
                     </Button>
