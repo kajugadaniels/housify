@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Bold, Italic, List, ListOrdered, Underline } from "lucide-react";
@@ -15,6 +15,7 @@ export default function DescriptionEditor({ value, onChange }: DescriptionEditor
     const editor = useEditor({
         extensions: [StarterKit],
         content: value || "",
+        immediatelyRender: false, // FIX FOR NEXT.JS SSR ⚠️
         editorProps: {
             attributes: {
                 class:
@@ -33,11 +34,7 @@ export default function DescriptionEditor({ value, onChange }: DescriptionEditor
             <label className="text-sm font-medium text-neutral-600">Description</label>
 
             {/* Toolbar */}
-            <div
-                className="
-                    flex items-center gap-2 p-2 rounded-lg border border-neutral-300 bg-neutral-100
-                "
-            >
+            <div className="flex items-center gap-2 p-2 rounded-lg border border-neutral-300 bg-neutral-100">
                 <button
                     onClick={() => editor.chain().focus().toggleBold().run()}
                     className={cn(
