@@ -51,7 +51,7 @@ export default function ProjectStats() {
                             </CardHeader>
 
                             <CardContent>
-                                <p className="text-3xl font-bold bg-gradient-to-br from-primary to-purple-500 text-transparent bg-clip-text">
+                                <p className="text-3xl font-bold bg-linear-to-br from-primary to-purple-500 text-transparent bg-clip-text">
                                     {stat.value}
                                 </p>
                             </CardContent>
@@ -93,7 +93,7 @@ export default function ProjectStats() {
                                     {/* BAR GRAPH */}
                                     <div className="h-2 w-full bg-neutral-200/60 dark:bg-neutral-700/40 rounded-full overflow-hidden">
                                         <div
-                                            className="h-full bg-gradient-to-r from-primary to-purple-500 transition-all duration-700 ease-out"
+                                            className="h-full bg-linear-to-r from-primary to-purple-500 transition-all duration-700 ease-out"
                                             style={{ width: `${percent}%` }}
                                         />
                                     </div>
