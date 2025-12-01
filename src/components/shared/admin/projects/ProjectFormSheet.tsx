@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
 import {
     Sheet,
     SheetContent,
@@ -22,7 +22,8 @@ import {
 } from "@/components/ui/select";
 
 import Image from "next/image";
-import { cn } from "@/lib/utils";
+import { useDropzone } from "react-dropzone";
+import { X } from "lucide-react";
 
 interface ProjectFormSheetProps {
     open: boolean;
@@ -33,7 +34,7 @@ interface ProjectFormSheetProps {
         title?: string;
         status?: string;
         description?: string;
-        thumbnail?: string;
+        images?: string[];
     };
 }
 
@@ -46,33 +47,43 @@ export default function ProjectFormSheet({
     const [title, setTitle] = useState(defaultValues?.title ?? "");
     const [status, setStatus] = useState(defaultValues?.status ?? "");
     const [description, setDescription] = useState(defaultValues?.description ?? "");
-    const [thumbnail, setThumbnail] = useState(defaultValues?.thumbnail ?? "");
-    const [preview, setPreview] = useState(defaultValues?.thumbnail ?? "");
+    const [images, setImages] = useState<string[]>(defaultValues?.images ?? []);
     const [loading, setLoading] = useState(false);
 
-    const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
+    // --- Drag & Drop Handler ---
+    const onDrop = useCallback((acceptedFiles: File[]) => {
+        const mapped = acceptedFiles.map((file) => URL.createObjectURL(file));
+        setImages((prev) => [...prev, ...mapped]);
+    }, []);
 
-        const url = URL.createObjectURL(file);
-        setPreview(url);
-        setThumbnail(url);
+    const { getRootProps, getInputProps, isDragActive } = useDropzone({
+        onDrop,
+        accept: { "image/*": [] },
+        multiple: true,
+    });
+
+    // --- Remove Image ---
+    const removeImage = (index: number) => {
+        setImages(images.filter((_, i) => i !== index));
     };
 
+    // --- Submit ---
     const handleSubmit = () => {
+        if (loading) return;
+
         setLoading(true);
 
         setTimeout(() => {
-            console.log("Submitted project:", {
+            console.log("Project Saved:", {
                 title,
                 status,
                 description,
-                thumbnail,
+                images,
             });
 
             setLoading(false);
             setOpen(false);
-        }, 1000);
+        }, 1200);
     };
 
     return (
@@ -80,8 +91,8 @@ export default function ProjectFormSheet({
             <SheetContent
                 side="right"
                 className="
-                    w-[580px] sm:w-[520px]
-                    bg-white backdrop-blur-xl
+                    w-[380px] sm:w-[450px]
+                    bg-white/70 backdrop-blur-xl
                     border-l border-white/20 shadow-xl
                     flex flex-col p-0
                 "
@@ -93,44 +104,74 @@ export default function ProjectFormSheet({
                             {mode === "create" ? "Add New Project" : "Edit Project"}
                         </SheetTitle>
                         <SheetDescription>
-                            Fill out the form below to save the project.
+                            Enter project details and upload images.
                         </SheetDescription>
                     </SheetHeader>
                 </div>
 
-                {/* FORM BODY */}
+                {/* BODY */}
                 <div className="flex-1 overflow-y-auto p-6 space-y-6">
 
-                    {/* IMAGE UPLOAD */}
+                    {/* DROPZONE */}
                     <div className="space-y-2">
-                        <label className="text-sm font-medium">Project Thumbnail</label>
+                        <label className="text-sm font-medium">Project Images</label>
 
-                        {preview ? (
-                            <div className="relative w-full h-40 rounded-xl overflow-hidden border border-neutral-300">
-                                <Image
-                                    src={preview}
-                                    alt="Preview"
-                                    fill
-                                    className="object-cover"
-                                />
+                        <div
+                            {...getRootProps()}
+                            className={`
+                                rounded-xl border-2 border-dashed p-6 cursor-pointer
+                                transition-all duration-300
+                                ${
+                                    isDragActive
+                                        ? "border-primary bg-primary/10"
+                                        : "border-neutral-300 bg-white/40 backdrop-blur-sm"
+                                }
+                            `}
+                        >
+                            <input {...getInputProps()} />
+
+                            <div className="text-center text-neutral-600 text-sm">
+                                {isDragActive ? (
+                                    <p>Drop images here...</p>
+                                ) : (
+                                    <p>
+                                        Drag & drop images here or{" "}
+                                        <span className="text-primary font-medium">browse</span>
+                                    </p>
+                                )}
                             </div>
-                        ) : (
-                            <div
-                                className="
-                                    w-full h-40 rounded-xl bg-neutral-200/50 border border-neutral-300
-                                    flex items-center justify-center text-neutral-500
-                                "
-                            >
-                                No image selected
+                        </div>
+
+                        {/* IMAGE GALLERY */}
+                        {images.length > 0 && (
+                            <div className="grid grid-cols-3 gap-3 mt-3">
+                                {images.map((img, index) => (
+                                    <div
+                                        key={index}
+                                        className="relative w-full h-24 rounded-lg overflow-hidden border"
+                                    >
+                                        <Image
+                                            src={img}
+                                            alt="preview"
+                                            fill
+                                            className="object-cover"
+                                        />
+
+                                        {/* Remove Button */}
+                                        <button
+                                            className="
+                                                absolute top-1 right-1
+                                                bg-black/60 hover:bg-black/80
+                                                text-white p-1 rounded-full
+                                            "
+                                            onClick={() => removeImage(index)}
+                                        >
+                                            <X size={12} />
+                                        </button>
+                                    </div>
+                                ))}
                             </div>
                         )}
-
-                        <Input
-                            type="file"
-                            accept="image/*"
-                            onChange={handleImageUpload}
-                            className="cursor-pointer"
-                        />
                     </div>
 
                     {/* TITLE */}
@@ -140,7 +181,6 @@ export default function ProjectFormSheet({
                             placeholder="Enter project title"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            className="w-full"
                         />
                     </div>
 
@@ -148,7 +188,7 @@ export default function ProjectFormSheet({
                     <div className="space-y-2">
                         <label className="text-sm font-medium">Status</label>
                         <Select value={status} onValueChange={setStatus}>
-                            <SelectTrigger className="w-full">
+                            <SelectTrigger>
                                 <SelectValue placeholder="Choose status" />
                             </SelectTrigger>
                             <SelectContent>
@@ -163,10 +203,10 @@ export default function ProjectFormSheet({
                     <div className="space-y-2">
                         <label className="text-sm font-medium">Description</label>
                         <Textarea
-                            placeholder="Describe the project in a few sentences..."
+                            placeholder="Describe the project..."
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
-                            className="resize-none h-28"
+                            className="h-28 resize-none"
                         />
                     </div>
                 </div>
@@ -175,19 +215,20 @@ export default function ProjectFormSheet({
                 <SheetFooter
                     className="
                         p-4 border-t bg-white/50 backdrop-blur-xl
-                        flex gap-3
+                        flex gap-3 w-full
                     "
                 >
                     <Button
                         variant="outline"
-                        className="w-full"
+                        className="w-1/2"
                         onClick={() => setOpen(false)}
+                        disabled={loading}
                     >
                         Cancel
                     </Button>
 
                     <Button
-                        className="w-full"
+                        className="w-1/2"
                         disabled={loading}
                         onClick={handleSubmit}
                     >
